@@ -1,0 +1,24 @@
+{
+  "name": "automotive-image-processing-backend",
+  "version": "1.0.0",
+  "description": "Backend for automotive image processing",
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "ts-node src/tests/verify.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^4.6.0",
+    "@google-cloud/tasks": "^5.0.0",
+    "google-auth-library": "^9.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.1",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": "18"
+  }
+}

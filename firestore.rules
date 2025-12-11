@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    match /batches/{batchId} {
+      // Allow create if authenticated (and setting userId to own id, theoretically validated in function, but good to have)
+      // But createBatch is a callable function using Admin SDK, so it bypasses rules.
+      // Rules are mainly for client access.
+
+      // User can read their own batches
+      allow read: if isOwner(resource.data.userId);
+
+      // User cannot write directly (handled by functions)
+      allow write: if false;
+    }
+  }
+}
